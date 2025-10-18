@@ -1,0 +1,41 @@
+{
+  "name": "app-customizer",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "plugins/app-customizer/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/plugins/app-customizer",
+        "main": "plugins/app-customizer/src/index.ts",
+        "tsConfig": "plugins/app-customizer/tsconfig.lib.json",
+        "assets": [
+          "plugins/app-customizer/*.md",
+          {
+            "input": "./plugins/app-customizer/src",
+            "glob": "**/!(*.ts)",
+            "output": "./src"
+          },
+          {
+            "input": "./plugins/app-customizer/src",
+            "glob": "**/*.d.ts",
+            "output": "./src"
+          },
+          {
+            "input": "./plugins/app-customizer",
+            "glob": "generators.json",
+            "output": "."
+          },
+          {
+            "input": "./plugins/app-customizer",
+            "glob": "executors.json",
+            "output": "."
+          }
+        ]
+      }
+    }
+  }
+}

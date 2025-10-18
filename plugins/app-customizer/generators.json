@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "aoc-app": {
+      "factory": "./src/generators/aoc-app/index#default",
+      "schema": "./src/generators/aoc-app/schema.json",
+      "description": "Node app generator for Advent of Code apps with bespoke targets"
+    }
+  }
+}

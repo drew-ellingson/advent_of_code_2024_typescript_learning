@@ -1,2 +1,15 @@
+# local dev artifacts
 .vscode/
-.env/
+.env
+.nx/
+dist/
+
+node_modules/
+vite.config.*.timestamp*
+vitest.config.*.timestamp*
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+
+.nx/installation
+.nx/cache
+.nx/workspace-data

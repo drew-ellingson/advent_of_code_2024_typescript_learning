@@ -1,0 +1,72 @@
+{
+  "name": "day_01",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "days/day_01/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "platform": "node",
+        "outputPath": "dist/days/day_01",
+        "format": ["cjs"],
+        "bundle": false,
+        "main": "days/day_01/main.ts",
+        "tsConfig": "days/day_01/tsconfig.app.json",
+        "assets": ["days/day_01/src/assets"],
+        "generatePackageJson": true,
+        "esbuildOptions": {
+          "sourcemap": true,
+          "outExtension": {
+            ".js": ".js"
+          }
+        }
+      },
+      "configurations": {
+        "development": {},
+        "production": {
+          "esbuildOptions": {
+            "sourcemap": false,
+            "outExtension": {
+              ".js": ".js"
+            }
+          }
+        }
+      }
+    },
+    "prune-lockfile": {
+      "dependsOn": ["build"],
+      "cache": true,
+      "executor": "@nx/js:prune-lockfile",
+      "outputs": [
+        "{workspaceRoot}/dist/days/day_01/package.json",
+        "{workspaceRoot}/dist/days/day_01/package-lock.json"
+      ],
+      "options": {
+        "buildTarget": "build"
+      }
+    },
+    "copy-workspace-modules": {
+      "dependsOn": ["build"],
+      "cache": true,
+      "outputs": ["{workspaceRoot}/dist/days/day_01/workspace_modules"],
+      "executor": "@nx/js:copy-workspace-modules",
+      "options": {
+        "buildTarget": "build"
+      }
+    },
+    "prune": {
+      "dependsOn": ["prune-lockfile", "copy-workspace-modules"],
+      "executor": "nx:noop"
+    },
+    "run": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx ts-node days/day_01/main.ts"
+      }
+    }
+  },
+  "tags": []
+}
